@@ -11,5 +11,5 @@ target/
 *-cookies.txt
 cookies.txt
 login-response.txt
-login.html
-author-login.html
+/login.html
+/author-login.html
