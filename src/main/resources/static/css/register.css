@@ -1,0 +1,63 @@
+
+/* Page layout */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Registration form container */
+.register-container {
+    background: white;
+    padding: 30px;
+    width: 350px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Form labels */
+label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* Form inputs */
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 18px;
+    box-sizing: border-box;
+}
+
+/* Submit button */
+button {
+    width: 100%;
+    padding: 11px;
+    background-color: #333;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Error message */
+.message {
+    text-align: center;
+    margin-bottom: 15px;
+    color: red;
+}
+
+/* Login link */
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+}

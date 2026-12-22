@@ -5,62 +5,8 @@
     <meta charset="UTF-8">
     <title>Create Account</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f5f5;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
-
-        .register-container {
-            background: white;
-            padding: 30px;
-            width: 350px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 6px;
-        }
-
-        input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 18px;
-            box-sizing: border-box;
-        }
-
-        button {
-            width: 100%;
-            padding: 11px;
-            background-color: #333;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-
-        .message {
-            text-align: center;
-            margin-bottom: 15px;
-            color: red;
-        }
-
-        .login-link {
-            text-align: center;
-            margin-top: 20px;
-        }
-    </style>
+    <!-- Load external CSS -->
+    <link rel="stylesheet" th:href="@{/css/register.css}">
 </head>
 
 <body>
@@ -69,10 +15,10 @@
 
     <h1>Create Account</h1>
 
-    <!-- Display registration validation errors. -->
+    <!-- Display registration validation errors -->
     <p class="message" th:if="${error}" th:text="${error}"></p>
 
-    <!-- Submit account details to the registration controller. -->
+    <!-- Submit registration details -->
     <form th:action="@{/register}" method="post">
 
         <label for="name">Name</label>
@@ -93,7 +39,7 @@
 
     </form>
 
-    <!-- Link back to the login page. -->
+    <!-- Link to login page -->
     <p class="login-link">
         Already have an account?
         <a th:href="@{/login}">Login</a>
