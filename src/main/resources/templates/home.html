@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog Application</title>
+
+    <!-- Load the existing homepage stylesheet. -->
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+
+<body>
+
+<!-- Only AUTHOR and ADMIN can create posts. -->
+<!--<div class="new-post-row"  sec:authorize="hasAnyRole('AUTHOR', 'ADMIN')">-->
+
+    <!-- New Post button displayed to everyone, as in the original layout -->
+<div class="new-post-row" >
+
+    <a th:href="@{/newpost}" class="new-post-button">
+        New Post
+    </a>
+
+</div>
+
+<!-- Homepage heading, search and authentication controls. -->
+<header class="top-row">
+
+    <h1>My Blog Application</h1>
+
+    <div class="top-actions">
+
+        <!-- Search posts. -->
+        <form th:action="@{/}" method="get">
+
+            <input class="search-input"
+                   type="search"
+                   name="search"
+                   placeholder="⌕ Search"
+                   th:value="${search}">
+
+            <input type="hidden" name="limit" value="10">
+
+        </form>
+
+        <!-- Show Login to visitors who are not logged in. -->
+        <a th:if="${!isAuthenticated}"
+           th:href="@{/login}"
+           class="auth-link">
+            Login
+        </a>
+
+        <!-- Show Logout to logged-in users. -->
+        <form th:if="${isAuthenticated}"
+              th:action="@{/logout}"
+              method="post"
+              class="logout-form">
+
+            <button type="submit" class="logout-button">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</header>
+
+<!-- Existing filter and sort controls. -->
+<div class="controls-row">
+
+    <!-- Filter by author, date and tags. -->
+    <details class="dropdown">
+
+        <summary>Filter</summary>
+
+        <form th:action="@{/}" method="get" class="dropdown-content">
+
+            <label for="authorId">Author</label>
+
+            <select id="authorId" name="authorId">
+
+                <option value="">All Authors</option>
+
+                <option th:each="user : ${users}"
+                        th:value="${user.id}"
+                        th:text="${user.name}"
+                        th:selected="${user.id == authorId}">
+                </option>
+
+            </select>
+
+            <label for="fromDate">From Date</label>
+
+            <input type="datetime-local"
+                   id="fromDate"
+                   name="fromDate"
+                   th:value="${fromDate != null ? #temporals.format(fromDate, 'yyyy-MM-dd''T''HH:mm') : ''}">
+
+            <label for="toDate">To Date</label>
+
+            <input type="datetime-local"
+                   id="toDate"
+                   name="toDate"
+                   th:value="${toDate != null ? #temporals.format(toDate, 'yyyy-MM-dd''T''HH:mm') : ''}">
+
+            <label>Tags</label>
+
+            <div th:each="tag : ${tags}">
+
+                <label>
+                    <input type="checkbox"
+                           name="tagId"
+                           th:value="${tag.id}"
+                           th:checked="${tagIds != null and #lists.contains(tagIds, tag.id)}">
+
+                    <span th:text="${tag.name}">Tag</span>
+                </label>
+
+            </div>
+
+            <!-- Preserve current search and sorting values. -->
+            <input type="hidden" name="search" th:value="${search}">
+            <input type="hidden" name="order" th:value="${order}">
+            <input type="hidden" name="start" value="1">
+            <input type="hidden" name="limit" value="10">
+
+            <button type="submit">Apply Filter</button>
+
+            <a th:href="@{/}">Clear</a>
+
+        </form>
+
+    </details>
+
+    <!-- Sort posts by published date. -->
+    <details class="dropdown">
+
+        <summary>Sort</summary>
+
+        <form th:action="@{/}" method="get" class="dropdown-content">
+
+            <label for="order">Published Date</label>
+
+            <select id="order"
+                    name="order"
+                    class="sort-select"
+                    onchange="this.form.submit()">
+
+                <option value="desc"
+                        th:selected="${order == 'desc'}">
+                    Newest First
+                </option>
+
+                <option value="asc"
+                        th:selected="${order == 'asc'}">
+                    Oldest First
+                </option>
+
+            </select>
+
+            <!-- Preserve current search and author filter. -->
+            <input type="hidden" name="search" th:value="${search}">
+            <input type="hidden" name="authorId" th:value="${authorId}">
+            <input type="hidden" name="start" value="1">
+            <input type="hidden" name="limit" value="10">
+
+        </form>
+
+    </details>
+
+</div>
+
+<!-- Display posts in the existing two-column layout. -->
+<section class="posts-grid">
+
+    <div th:if="${posts.empty}" class="empty-message">
+        <p>No posts available.</p>
+    </div>
+
+    <article class="post-card" th:each="post : ${posts.content}">
+
+        <!-- Clicking the title opens the full blog post. -->
+        <h2>
+            <a th:href="@{/posts/{id}(id=${post.id})}"
+               th:text="${post.title}">
+                Post Title
+            </a>
+        </h2>
+
+        <!-- Display author and publication date. -->
+        <p class="post-meta">
+
+            <strong th:text="${post.author.name}">
+                Author
+            </strong>,
+
+            <span th:text="${post.publishedAt != null ? #temporals.format(post.publishedAt, 'dd/MM/yyyy') : 'Not published'}">
+                Published Date
+            </span>
+
+        </p>
+
+        <!-- Tags are public and visible to every visitor. -->
+        <div class="post-tags"
+             th:if="${!#lists.isEmpty(post.tags)}">
+
+            <span class="tag-pill"
+                  th:each="tag : ${post.tags}"
+                  th:text="${tag.name}">
+                Tag
+            </span>
+
+        </div>
+
+        <!-- Display the post excerpt. -->
+        <p class="post-excerpt"
+           th:text="${post.excerpt}">
+            Post excerpt goes here.
+        </p>
+
+        <!-- ADMIN can manage every post. -->
+        <div class="post-card-actions"
+             sec:authorize="hasRole('ADMIN')">
+
+            <a th:href="@{/newpost(id=${post.id})}"
+               class="post-action-link">
+                Edit
+            </a>
+
+            <form th:action="@{/posts/{id}/delete(id=${post.id})}"
+                  method="post">
+
+                <button type="submit"
+                        class="post-action-button"
+                        onclick="return confirm('Are you sure you want to delete this post?');">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- AUTHOR can manage only their own posts. -->
+        <div class="post-card-actions"
+             sec:authorize="hasRole('AUTHOR')"
+             th:if="${#authentication.name == post.author.email}">
+
+            <a th:href="@{/newpost(id=${post.id})}"
+               class="post-action-link">
+                Edit
+            </a>
+
+            <form th:action="@{/posts/{id}/delete(id=${post.id})}"
+                  method="post">
+
+                <button type="submit"
+                        class="post-action-button"
+                        onclick="return confirm('Are you sure you want to delete this post?');">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+    </article>
+
+</section>
+
+<!-- Navigate between pages while preserving search and filters. -->
+<nav class="pagination">
+
+    <a th:if="${posts.hasPrevious()}"
+       th:href="@{/(start=${start - limit},
+                    limit=${limit},
+                    search=${search},
+                    authorId=${authorId},
+                    tagId=${tagIds},
+                    fromDate=${fromDate},
+                    toDate=${toDate},
+                    order=${order})}">
+        &lt; Previous
+    </a>
+
+    <span th:unless="${posts.hasPrevious()}"></span>
+
+    <a th:if="${posts.hasNext()}"
+       th:href="@{/(start=${start + limit},
+                    limit=${limit},
+                    search=${search},
+                    authorId=${authorId},
+                    tagId=${tagIds},
+                    fromDate=${fromDate},
+                    toDate=${toDate},
+                    order=${order})}">
+        Next &gt;
+    </a>
+
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+.idea/
+*.iml
+target/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Authentication test files
+*-cookies.txt
+cookies.txt
+login-response.txt
+login.html
+author-login.html
