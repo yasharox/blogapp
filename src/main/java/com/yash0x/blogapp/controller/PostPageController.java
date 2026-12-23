@@ -86,6 +86,10 @@ public class PostPageController {
     // Convert selected tag IDs into Tag objects for legacy routes.
     private Set<Tag> buildSelectedTags(List<Long> tagIds) {
 
+        // private - only post page controller class can use this method
+        // Set<Tag> -collection of Tag object ( return type) with no duplicates
+        // List<Long> tagIds) - Input parameter a list of Ids
+
         Set<Tag> selectedTags = new HashSet<>();
 
         if (tagIds != null) {
@@ -113,6 +117,7 @@ public class PostPageController {
     }
 
     // Determine whether the current user can see management controls.
+    //Spring MVC never exposes them as URL endpoints. They are internal authorization helpers:
     private boolean canManagePost(
             Post post,
             Authentication authentication) {

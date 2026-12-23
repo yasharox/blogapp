@@ -4,6 +4,7 @@ import com.yash0x.blogapp.dto.PostRequest;
 import com.yash0x.blogapp.dto.PostResponse;
 import com.yash0x.blogapp.entity.Post;
 import com.yash0x.blogapp.entity.Tag;
+import com.yash0x.blogapp.entity.User; // Import User entity
 import com.yash0x.blogapp.exception.ResourceNotFoundException;
 import com.yash0x.blogapp.service.PostService;
 import com.yash0x.blogapp.service.UserService;
@@ -55,11 +56,11 @@ public class PostController {
     }
 
     // AUTHOR must use their own account; ADMIN can select any author.
-    private com.yash0x.blogapp.entity.User resolveAuthor(
+    private User resolveAuthor(
             Long requestedAuthorId,
             Authentication authentication) {
 
-        var currentUser = userService.getUserByEmail(authentication.getName())
+        User currentUser = userService.getUserByEmail(authentication.getName())
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Logged-in user not found"));
 
@@ -87,7 +88,7 @@ public class PostController {
         post.setContent(request.getContent());
 
         // Resolve author from the logged-in account and role.
-        var author = resolveAuthor(request.getAuthorId(), authentication);
+        User author = resolveAuthor(request.getAuthorId(), authentication);
 
         post.setAuthor(author);
         post.setPublishedAt(request.getPublishedAt());
@@ -186,7 +187,7 @@ public class PostController {
 
         // AUTHOR remains the author of their own post.
         // ADMIN can select another author.
-        var author = resolveAuthor(request.getAuthorId(), authentication);
+        User author = resolveAuthor(request.getAuthorId(), authentication);
 
         post.setAuthor(author);
         post.setPublishedAt(request.getPublishedAt());

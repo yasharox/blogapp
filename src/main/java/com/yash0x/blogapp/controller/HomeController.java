@@ -22,7 +22,7 @@ import java.util.List;
 public class HomeController {
 
     //Dependency injection – declaring service objects
-    private final PostService postService;
+    private final PostService postService; // PostService-	Variable's data type , postService	- Variable nam
     private final UserService userService;
     private final TagService tagService;
 
@@ -42,6 +42,8 @@ public class HomeController {
     public String login() {
         return "login";
     }
+
+    // can you see my screen
 
 
     // Display the public homepage to both logged-in and logged-out visitors.
@@ -79,10 +81,12 @@ public class HomeController {
         boolean isAuthenticated = authentication != null //check this first to avoid a NullPointerException when authentication is null
                 && authentication.isAuthenticated()
                 && !(authentication instanceof AnonymousAuthenticationToken);
+        // instanceof - Checks whether an object belongs to a particular class or its subclass.
 
         model.addAttribute("isAuthenticated", isAuthenticated); //Send authentication status to Thymeleaf
 
-        // Maximum page size is 10 posts.
+
+        // Maximum page size is 10 posts. ( pagination validation )
         limit = Math.min(Math.max(limit, 1), 10); //Validate pagination values
         start = Math.max(start, 1);
 
