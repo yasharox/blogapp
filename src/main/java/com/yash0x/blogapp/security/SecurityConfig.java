@@ -51,9 +51,7 @@ public class SecurityConfig {
                         "/login",
                         "/register",
                         "/error",
-                        "/css/**",
-                        "/js/**",
-                        "/images/**"
+                        "/css/**"
                 ).permitAll()
 
                 // Creating and editing posts requires AUTHOR or ADMIN.

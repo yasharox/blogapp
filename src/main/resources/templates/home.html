@@ -15,10 +15,10 @@
 <body>
 
 <!-- Only AUTHOR and ADMIN can create posts. -->
-<!--<div class="new-post-row"  sec:authorize="hasAnyRole('AUTHOR', 'ADMIN')">-->
+<!--<div class="new-post-row" sec:authorize="hasAnyRole('AUTHOR', 'ADMIN')">-->
 
-    <!-- New Post button displayed to everyone, as in the original layout -->
-<div class="new-post-row" >
+<!-- New Post button displayed to everyone, as in the original layout. -->
+<div class="new-post-row">
 
     <a th:href="@{/newpost}" class="new-post-button">
         New Post
@@ -301,6 +301,20 @@
     </a>
 
 </nav>
+
+<!-- Handle outside clicks and Escape key for Filter and Sort. -->
+<script>
+    // Select all dropdown elements (Filter and Sort).
+    const dropdowns = document.querySelectorAll(".dropdown");
+
+    // Close dropdowns when clicking outside them.
+    document.addEventListener("click", e =>
+        dropdowns.forEach(d => {
+            if (!d.contains(e.target)) d.open = false;
+        }), true);
+
+
+</script>
 
 </body>
 </html>

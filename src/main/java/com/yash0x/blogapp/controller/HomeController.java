@@ -43,8 +43,6 @@ public class HomeController {
         return "login";
     }
 
-    // can you see my screen
-
 
     // Display the public homepage to both logged-in and logged-out visitors.
     @GetMapping("/")
