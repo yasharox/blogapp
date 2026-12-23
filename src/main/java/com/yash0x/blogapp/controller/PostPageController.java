@@ -50,6 +50,10 @@ public class PostPageController {
         this.userRepository = userRepository;
     }
 
+    // two methods used
+    // 1. Non-mapped helper methods - Spring MVC never exposes them as URL endpoints. They are internal authorization helpers:
+    // 2. Mapped handler method - This is the actual HTTP endpoint that serves the Post Details page:
+
     // Find the logged-in user using their email address.
     private User getCurrentUser(Authentication authentication) {
 

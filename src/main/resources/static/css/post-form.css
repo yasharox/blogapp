@@ -1,5 +1,4 @@
-
-/* General page styling */
+ /* General page styling */
 body {
     margin: 0;
     padding: 40px 20px;
@@ -8,17 +7,17 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Center the form and limit its width */
+/* Left-align the form container */
 .post-form-container {
     width: 100%;
     max-width: 760px;
     margin: 0 auto;
 }
 
-/* Centered page heading */
+/* Left-aligned page heading */
 .post-form-container h1 {
-    margin: 10px 0 40px;
-    text-align: center;
+    margin: 10px 0 15px;
+    text-align: left;
     font-size: 30px;
     font-weight: 500;
 }
@@ -89,43 +88,41 @@ body {
     cursor: pointer;
 }
 
-/* Center the Publish button */
+/* Author name and label on one inline row */
+.author-display {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+/* Publish checkbox and label on the same row */
+.publish-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+.publish-option input[type="checkbox"] {
+    margin: 0;
+}
+
+/* Keep checkbox label aligned horizontally */
+.publish-option label {
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Create Post and Cancel side-by-side at bottom-left */
 .submit-container {
     display: flex;
-    justify-content: center;
-    margin-top: 35px;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16px;
+    margin-top: 30px;
 }
 
-/* Plain monochrome Publish button */
-.submit-container button {
-    min-width: 130px;
-    padding: 11px 28px;
-    border: 1px solid #333333;
-    border-radius: 0;
-    background: #ffffff;
-    color: #222222;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-/* Subtle monochrome hover */
-.submit-container button:hover {
-    background: #eeeeee;
-}
-
-/* Responsive layout */
-@media (max-width: 600px) {
-    body {
-        padding: 25px 16px;
-    }
-
-    .post-form-container h1 {
-        margin-bottom: 30px;
-        font-size: 25px;
-    }
-
-    .form-group textarea {
-        min-height: 250px;
-    }
-}
+/* Mon
